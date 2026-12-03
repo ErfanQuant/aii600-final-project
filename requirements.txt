@@ -1,7 +1,8 @@
-# Packages analysis.ipynb imports, with versions.
-# List those imports only. Do not paste the output of pip freeze.
-# These pins belong to the interpreter in .python-version.
-# Python projects: replace x.y.z with the version number of the kernel
-# that runs the notebook, for example 3.12.4. Not "Python 3.12.4".
-# An R project deletes this file and .python-version, and commits renv.lock instead.
-# renv.lock records the R version.
+numpy==2.4.6
+pandas==2.2.3
+scipy==1.16.3
+scikit-learn==1.6.1
+matplotlib==3.10.0
+cvxpy==1.6.7
+requests
+yfinance
