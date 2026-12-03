@@ -1,40 +1,16 @@
-# Data
+# Data provenance and SHA-256 checks
 
-The files the notebook reads are not committed. When the terms let you republish them, they are assets on the GitHub release tagged `data`. The release is public. When the terms let you download the files but not republish them, do not create that release. Write the command that downloads them from the source, and say what it needs (an account, a key in `.env`, a path).
-
-`OWNER/REPO` is your fork, the form `username/aii600-final-project`. In the clone, once:
+Run from the project root:
 
 ```bash
-gh repo set-default OWNER/REPO
+python get_data.py
 ```
 
-Create the release from the project root, after the files are in this folder:
+Sources: Yahoo Finance historical adjusted ETF closing prices and VIX (via yfinance), https://finance.yahoo.com/ ; Kenneth French monthly three-factor and RF table, https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library.html .
 
-```bash
-gh release create data data/your-file.csv --repo OWNER/REPO --title "Data" --notes "See data/README.md"
-```
+The source files are not republished. The script downloads `data/prices.csv` and `data/F-F_Research_Data_Factors.csv` and updates the checksums in this README. Daily prices are resampled to last available month-end observation by the notebook.
 
-Add every file the notebook reads. When a file changes:
+## SHA-256 checksums (from the successfully executed notebook's download; re-running may legitimately change source data)
 
-```bash
-gh release upload data data/your-file.csv --repo OWNER/REPO --clobber
-```
-
-On another machine:
-
-```bash
-gh release download data --dir data --repo OWNER/REPO
-```
-
-Record a SHA-256 for each file. Replacing a file with `--clobber` does not show up in git, so update the hash in the same commit:
-
-```bash
-shasum -a 256 data/your-file.csv
-```
-
-Replace the lines below.
-
-- Source, and whether the terms let you republish the files.
-- File names. On the `data` release, or the command that downloads them from the source.
-- SHA-256 of each file.
-- Unit of observation, sample size, and time span.
+25a38826cbc738f0a816783324b6cede5e35c5a58b621609de2ca93f743d4ae9  data/prices.csv
+a3894d74d553cab812eabbe706bdbf443c97eb20b24b05e3e5f3ce47e46b90bb  data/F-F_Research_Data_Factors.csv
