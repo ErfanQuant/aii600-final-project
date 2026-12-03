@@ -26,8 +26,13 @@ $$
 - The forecasts are almost the 60-month average. Use the model as a guard against overreacting, not as a market-timing signal.
 
 
-## Reason
+## Reason {.smaller}
 
+:::: {.columns}
+::: {.column width="50%"}
+![](fig/wealth.png)
+:::
+::: {.column width="50%"}
 Held-out test, January 2013 – December 2025 (156 months), each month fitted only on the previous 60:
 
 | Forecast fed to the same rule | Final wealth from $100,000 | Certainty-equivalent return (% per year) | Turnover (% per month) |
@@ -37,17 +42,26 @@ Held-out test, January 2013 – December 2025 (156 months), each month fitted on
 | Historical mean (baseline) | $365,557 | 3.58 | 4 |
 | Equal weight, no model | $480,861 | 1.82 | 3 |
 
-The exploratory 95% block-bootstrap interval excludes zero, suggesting a positive Bayesian advantage over OLS.k. Against the historical mean it is a tie (−0.10 to +0.07).
+Bayesian beat OLS by 0.19 points of log growth a month; the exploratory 95% block-bootstrap interval (0.02 to 0.39) excludes zero, suggesting a positive advantage over OLS. Against the historical mean it is a tie (−0.10 to +0.07).
+:::
+::::
 
 
-## Risk
+## Risk {.smaller}
 
+:::: {.columns}
+::: {.column width="55%"}
 **The model assumes normal returns; real months are fatter-tailed.**
 
 - Months more than 2.5 standard deviations from the mean: **1.2–4.8%** of real months by sector (XLF 4.8%, XLU 4.2%), against about **1.2%** the normal model expects.
 - The Bayesian 95% prediction intervals held the actual return in **93.4%** of the 1,404 test forecasts: big months are underpredicted.
-- Cost when it bites: the strategy's worst fall from a peak was **19.5%**, about **$19,500 for every $100,000** at the peak.
+- Cost when it bites: the Bayesian portfolio's maximum drawdown was **19.5%**, measured from its previous wealth peak.
 - In **61 of 156 months (39%)** the Bayesian portfolio still did worse than OLS.
+:::
+::: {.column width="45%"}
+![](fig/tails.png)
+:::
+::::
 
 
 ## Value
@@ -55,7 +69,7 @@ The exploratory 95% block-bootstrap interval excludes zero, suggesting a positiv
 **What being less wrong is worth to this investor**
 
 - **OLS → Bayesian forecasts:** +3.50 points of certainty-equivalent return per year, **+$92,460** on $100,000 over 13 years.
-- **Bayesian → plain 60-month average:** −0.30 points per year (a statistical tie). Better slopes on these predictors are worth about nothing.
+- **Bayesian → plain 60-month average:** −0.30 points per year (a statistical tie). Bayesian shrinkage did not demonstrate additional economic value over the simpler historical-mean benchmark.
 - **Hindsight scenario** (each sector's true 2013–2025 average, known in advance): 4.80% per year, **+1.52 points** over Bayesian. A rough sense of what better estimates of sector averages could be worth; not an upper bound.
 - **Where not to use it:** crashes and volatility spikes, regime changes inside a 60-month window, or investors much less risk-averse than γ = 10 (at γ = 2.5 the CER falls to 0.62%).
 
