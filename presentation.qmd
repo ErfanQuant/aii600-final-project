@@ -37,7 +37,7 @@ Held-out test, January 2013 – December 2025 (156 months), each month fitted on
 | Historical mean (baseline) | $365,557 | 3.58 | 4 |
 | Equal weight, no model | $480,861 | 1.82 | 3 |
 
-Bayesian beat OLS by 0.19 points of log growth a month, 95% block-bootstrap interval 0.02 to 0.39, so not luck. Against the historical mean it is a tie (−0.10 to +0.07).
+The exploratory 95% block-bootstrap interval excludes zero, suggesting a positive Bayesian advantage over OLS.k. Against the historical mean it is a tie (−0.10 to +0.07).
 
 
 ## Risk
